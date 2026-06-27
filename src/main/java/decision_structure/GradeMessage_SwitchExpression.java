@@ -2,40 +2,35 @@ package decision_structure;
 
 import java.util.Scanner;
 
-public class GradeMessage {
+public class GradeMessage_SwitchExpression {
     public static void main(String[] args) {
         System.out.println("Enter Your Letter Grade: ");
         Scanner scanner = new Scanner(System.in);
         String grade = scanner.next();
         scanner.close();
 
-        String message;
+        // In Switch Expression we don't need to use break statement
+        // because there's no fall through
+        // It allows direct assignment of a value to a variable, unlike switch which is
+        // used to execute code based on conditions.
+        String message = switch (grade){
+            // We can andle multiple cases with the same output in switch expression
+            case "A", "B" -> "Excellent Job!";
 
-        switch (grade){
-            case "A":
-                message = "Excellent Job!";
-                break;
+            // When using multiple statements in switch expression case
+            // The final statement must be "yield" statement that returns a value.
+            case "C" -> {
+                System.out.println();
+                yield "Good Job!";
+            }
 
-            case "B":
-                message = "Great Job!";
-                break;
+            case "D" -> "You need to work harder!";
 
-            case "c":
-                message = "Good Job!";
-                break;
+            case "F" -> "You'll miss the graduation party!";
 
-            case "D":
-                message = "You need to work harder!";
-                break;
+            default -> "Oops! Error! Please Enter The Supported Grade Letter.";
+        };
 
-            case "F":
-                message = "You'll miss the graduation party!";
-                break;
-
-            default:
-                message = "Oops! Error! Please Enter The Supported Grade Letter.";
-                break;
-        }
         System.out.println(message);
 
     }
